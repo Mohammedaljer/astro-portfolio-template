@@ -1,8 +1,10 @@
 ---
 // SPDX-License-Identifier: MIT
 import BaseLayout from "../../../layouts/BaseLayout.astro";
-import { getCollection } from "astro:content";
+import { getCollection, type CollectionEntry } from "astro:content";
 import { localePath } from "../../../utils/i18n";
+
+type Locale = "en" | "de";
 
 export function getStaticPaths() {
   return [
@@ -11,7 +13,7 @@ export function getStaticPaths() {
   ];
 }
 
-const locale = (Astro.params.locale as string) || "en";
+const locale: Locale = (Astro.params.locale as "de" | undefined) ?? "en";
 const t = (en: string, de: string) => (locale === "de" ? de : en);
 
 const allProjects = await getCollection("projects");
@@ -23,13 +25,13 @@ const sorted = [...projects].sort((a, b) => {
   if (fa !== fb) return fa - fb;
   return (a.data.pid ?? 999999) - (b.data.pid ?? 999999);
 });
-const toSlug = (p) =>
+const toSlug = (p: CollectionEntry<"projects">) =>
   String(p.data.slug ?? p.id)
     .replace(/\/+$/g, "")
     .replace(/\.mdx?$/i, "");
 
 const categories = [...new Set(projects.map((p) => p.data.category ?? "other"))].sort();
-const categoryLabels: Record<string, { en: string; de: string }> = {
+const categoryLabels: Record<string, Record<Locale, string>> = {
   automation: { en: "Automation", de: "Automatisierung" },
   tooling: { en: "Tooling", de: "Tooling" },
   "open-source": { en: "Open Source", de: "Open Source" },
@@ -39,8 +41,8 @@ const categoryLabels: Record<string, { en: string; de: string }> = {
   other: { en: "Other", de: "Sonstiges" },
 };
 
-const toneOf = (tags) => {
-  const tArr = (tags ?? []).map((x) => String(x).toLowerCase());
+const toneOf = (tags: readonly string[] | undefined) => {
+  const tArr = (tags ?? []).map((tag) => tag.toLowerCase());
   if (tArr.includes("ongoing") || tArr.includes("active")) return "tone-a2";
   if (tArr.includes("lab") || tArr.includes("prototype")) return "tone-a3";
   return "tone-a1";

@@ -29,22 +29,56 @@ const { size = 560, opacity = 0.95 } = Astro.props;
 </div>
 
 <script>
-  async function initOne(canvas) {
+  async function initOne(canvas: HTMLCanvasElement) {
     canvas.setAttribute("data-inited", "1");
 
-    const THREE = await import("three");
+    const {
+      AdditiveBlending,
+      AmbientLight,
+      Color,
+      DirectionalLight,
+      IcosahedronGeometry,
+      LineBasicMaterial,
+      LineSegments,
+      Mesh,
+      MeshPhysicalMaterial,
+      PerspectiveCamera,
+      PMREMGenerator,
+      Scene,
+      SRGBColorSpace,
+      WebGLRenderer,
+      WireframeGeometry,
+    } = await import("three");
+    const THREE = {
+      AdditiveBlending,
+      AmbientLight,
+      Color,
+      DirectionalLight,
+      IcosahedronGeometry,
+      LineBasicMaterial,
+      LineSegments,
+      Mesh,
+      MeshPhysicalMaterial,
+      PerspectiveCamera,
+      PMREMGenerator,
+      Scene,
+      SRGBColorSpace,
+      WebGLRenderer,
+      WireframeGeometry,
+    };
 
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const OPACITY = Number(canvas.dataset.opacity || "0.95");
     const isMobile = window.matchMedia("(max-width: 768px)").matches;
     const isCoarse = window.matchMedia("(pointer: coarse)").matches;
-    const saveData = navigator.connection?.saveData === true;
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    const saveData = connection?.saveData === true;
     const lowPower = reduceMotion || saveData || (isMobile && isCoarse);
 
     const MAX_FPS = lowPower ? 12 : isMobile ? 18 : 24;
     const FRAME_MS = 1000 / MAX_FPS;
 
-    function cssVarToColor(varName, fallbackHex) {
+    function cssVarToColor(varName: string, fallbackHex: string) {
       const v = getComputedStyle(document.documentElement).getPropertyValue(varName).trim();
       const m = v.match(/rgba?\(\s*([0-9.]+)\s*,\s*([0-9.]+)\s*,\s*([0-9.]+)/i);
       if (m) return new THREE.Color(`rgb(${m[1]},${m[2]},${m[3]})`);
@@ -83,7 +117,7 @@ const { size = 560, opacity = 0.95 } = Astro.props;
     e3.position.set(1, -2, 3);
     envScene.add(e3);
 
-    const envRT = pmrem.fromScene(envScene, 0.5);
+    const envRT = pmrem.fromScene(envScene, 0.04);
     scene.environment = envRT.texture;
     pmrem.dispose();
 
@@ -175,7 +209,7 @@ const { size = 560, opacity = 0.95 } = Astro.props;
 
     const SPEED = lowPower ? 0.18 : 0.25;
 
-    function renderFrame(now) {
+    function renderFrame(now: number) {
       if (!running) return;
 
       if (now - lastFrame < FRAME_MS) {
@@ -251,7 +285,7 @@ const { size = 560, opacity = 0.95 } = Astro.props;
   }
 
   function initAllOrbs() {
-    const canvases = document.querySelectorAll("canvas[data-orb-canvas]:not([data-inited='1'])");
+    const canvases = document.querySelectorAll<HTMLCanvasElement>("canvas[data-orb-canvas]:not([data-inited='1'])");
     canvases.forEach((c) => {
       const lazyObs = new IntersectionObserver(([entry]) => {
         if (entry.isIntersecting) {

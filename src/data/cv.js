@@ -10,8 +10,8 @@ export const profile = {
     de: "Ich entwickle moderne Web-Apps, trage zu Open Source bei und verwandle Ideen gern in fertige Produkte.",
   },
   links: {
-    github: "https://github.com/username",
-    linkedin: "https://www.linkedin.com/in/username/",
+    github: "https://github.com/",
+    linkedin: "https://www.linkedin.com/",
     email: "mailto:hello@example.com",
   },
   about: {

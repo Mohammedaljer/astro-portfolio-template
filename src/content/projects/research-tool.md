@@ -10,13 +10,15 @@ ready: true
 featured: false
 tags: ["Python", "NLP", "PostgreSQL", "FastAPI", "Research"]
 category: "research"
-image: "/images/projects/research-tool/logo.png"
+image: "/images/projects/research-tool/logo.svg"
 # coverImage: "/images/projects/research-tool/cover.png"
 # gallery:
 #   - "/images/projects/research-tool/screenshot-1.png"
 links:
   - label: "GitHub"
-    url: "https://github.com/username/research-tool"
+    url: "https://github.com/"
+  - label: "Live Demo"
+    url: "https://example.com"
 ---
 
 <div class="lang-en">

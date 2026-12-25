@@ -10,15 +10,15 @@ ready: true
 featured: true
 tags: ["React", "TypeScript", "Docker", "GitHub Actions", "Open Source"]
 category: "tooling"
-image: "/images/projects/automation-dashboard/logo.png"
+image: "/images/projects/automation-dashboard/logo.svg"
 # coverImage: "/images/projects/automation-dashboard/cover.png"
 # gallery:
 #   - "/images/projects/automation-dashboard/screenshot-1.png"
 links:
   - label: "GitHub"
-    url: "https://github.com/username/automation-dashboard"
+    url: "https://github.com/"
   - label: "Live Demo"
-    url: "https://demo.example.com"
+    url: "https://example.com"
 ---
 
 <div class="lang-en">

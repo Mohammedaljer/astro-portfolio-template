@@ -9,7 +9,8 @@ Fork it. Customize it. Ship it.
 
 <br />
 
-[![Astro 5](https://img.shields.io/badge/Astro-5.x-FF5D01?logo=astro&logoColor=white)](https://astro.build)
+[![Astro 7](https://img.shields.io/badge/Astro-7.x-FF5D01?logo=astro&logoColor=white)](https://astro.build)
+[![Vite 8](https://img.shields.io/badge/Vite-8.x-646CFF?logo=vite&logoColor=white)](https://vite.dev)
 [![Tailwind 4](https://img.shields.io/badge/Tailwind-4.x-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)](https://typescriptlang.org)
 [![License: MIT](https://img.shields.io/badge/License-MIT-22c55e)](LICENSE)
@@ -27,9 +28,9 @@ n8n Workflow Skills
 
 ## Why This Theme?
 
-Most portfolio templates are either too simple or too opinionated. This one gives you a **complete, real-world architecture** you can own:
+Most portfolio templates are either too simple or too opinionated. This one gives you a **complete Astro 7 architecture** you can own:
 
-- **Write projects in Markdown** — no CMS, no database, just files
+- **Write projects in Markdown** — Sätteri rendering, no CMS, no database, just files
 - **Bilingual out of the box** — EN/DE with one toggle (extensible to more)
 - **Looks great immediately** — glassmorphism UI, 3D orb, smooth animations
 - **SEO done right** — JSON-LD, OG meta, canonical URLs, hreflang — all automatic
@@ -43,11 +44,11 @@ Most portfolio templates are either too simple or too opinionated. This one give
 |:--|:--------|:--------|
 | 🎨 | **Dark / Light Mode** | Persistent, zero-FOUC toggle |
 | 🌍 | **i18n (EN/DE)** | Auto-detection, `hreflang`, locale routing |
-| 📂 | **Content Collections** | Zod-validated TypeScript schemas |
+| 📂 | **Content Collections** | Astro 7 Content Layer with Zod 4 and an explicit glob loader |
 | ⭐ | **Featured + Filtering** | Pin projects & filter by category |
 | 🖼️ | **Per-Project Media** | Logo, cover image, gallery per project |
 | ♿ | **Accessibility** | ARIA, skip-link, `focus-visible` |
-| 🔍 | **SEO** | JSON-LD, OG meta, canonical, sitemap-ready |
+| 🔍 | **SEO** | JSON-LD, OG meta, canonical URLs, `hreflang` |
 | 📱 | **Mobile-First** | Responsive at every breakpoint |
 | ⚡ | **Skills Workflow** | Interactive n8n-style visualization |
 | 🔮 | **3D Orb Hero** | Three.js animated background |
@@ -59,19 +60,20 @@ Most portfolio templates are either too simple or too opinionated. This one give
 ## Quick Start
 
 ```bash
-git clone https://github.com/username/astro-portfolio-theme.git
-cd astro-portfolio-theme
-npm install
-npm run dev          # → http://localhost:4321
+git clone https://github.com/Mohammedaljer/astro-portfolio-template.git
+cd astro-portfolio-template
+npm ci
+npm run dev          # http://localhost:4321
 ```
 
-> Requires **Node.js 18+**
+> Requires **Node.js 22.23.4+**. Astro 7 will stop before building on older Node 22 releases.
 
 | Command | Action |
 |:--------|:-------|
 | `npm run dev` | Dev server with hot reload |
-| `npm run build` | Production build → `dist/` |
-| `npm run preview` | Preview production build |
+| `npm run check` | Astro and TypeScript diagnostics |
+| `npm run build` | Production build into `dist/` |
+| `npm run preview` | Preview the production build |
 
 ---
 
@@ -150,8 +152,8 @@ src/
 ├── data/i18n.js               # UI translations (EN/DE)
 ├── content/projects/          # Markdown project files
 │   ├── _template.md           # Copy this for new projects
-│   └── *.md                   # Your projects
-├── content.config.ts          # Content Collection schema (Zod)
+│   └── *.md                   # Your projects (underscore files are excluded)
+├── content.config.ts          # Astro glob loader + Zod 4 schema
 ├── pages/[...locale]/         # i18n-ready pages
 │   ├── index.astro            # Home
 │   └── projects/
@@ -250,9 +252,9 @@ Current: English `/` (default) + German `/de/` with auto-detection.
 
 | Setting | Where |
 |:--------|:------|
-| Site URL | `astro.config.mjs` → `site` |
+| Site URL | `astro.config.mjs` -> `site` |
 | Page title/desc | `src/layouts/BaseLayout.astro` |
-| OG image | `public/images/og.jpg` (1200×630) |
+| OG image | `public/og.png` (1200x630 recommended) |
 | Favicon | `public/favico.png` |
 | JSON-LD | Auto-generated (Person + SoftwareSourceCode) |
 | Canonical | Auto-generated from site + path |
@@ -271,7 +273,7 @@ Current: English `/` (default) + German `/de/` with auto-detection.
 | Timeline logo | Entry without icon |
 | Profile photo | Placeholder SVG avatar |
 
-Optimization: Use `.webp`/`.avif` for photos, `.svg` for icons. Astro `<Image>` handles format conversion. Keep covers under 500KB ([squoosh.app](https://squoosh.app)).
+Optimization: Use `.webp`/`.avif` for photos and `.svg` for icons. Astro 7 passes SVGs through safely and converts compatible raster assets to WebP. Keep covers under 500KB ([squoosh.app](https://squoosh.app)).
 
 </details>
 
@@ -284,7 +286,9 @@ Optimization: Use `.webp`/`.avif` for photos, `.svg` for icons. Astro `<Image>` 
 | **GitHub Pages** | `npm run build` → Settings → Pages → GitHub Actions |
 | **Netlify** | Build: `npm run build` · Publish: `dist/` |
 | **Vercel** | Framework: Astro (auto) · Output: `dist/` |
-| **Cloudflare Pages** | Build: `npm run build` · Output: `dist/` · Like API via `functions/` |
+| **Cloudflare Pages** | Build: `npm run build` · Output: `dist/` |
+
+The optional like counter is disabled by default, so every static host works without server functions. On Cloudflare Pages, set `PUBLIC_LIKES_ENABLED=true` at build time and bind a KV namespace as `PORTFOLIO_KV` to enable `functions/api/`.
 
 ---
 
@@ -303,9 +307,9 @@ Add the value to the enum in `src/content.config.ts` and a label in the `categor
 </details>
 
 <details>
-<summary>How do I remove the Like button?</summary>
+<summary>How do I enable or remove the Like button?</summary>
 
-Delete `<LikeFooter />` from `src/layouts/BaseLayout.astro` and the `functions/` directory.
+The button is off by default. To enable it on Cloudflare Pages, set `PUBLIC_LIKES_ENABLED=true` at build time and bind `PORTFOLIO_KV`. To remove the feature entirely, delete `LikeFooter.astro` and `functions/`.
 </details>
 
 <details>

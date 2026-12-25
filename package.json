@@ -2,7 +2,10 @@
   "name": "astro-portfolio-template",
   "type": "module",
   "version": "0.0.1",
-  "description": "A modern, production-ready portfolio theme built with Astro 5, Tailwind CSS 4, and Content Collections.",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "description": "An Astro 7 portfolio theme with Tailwind CSS 4, EN/DE i18n, Content Collections, and an n8n-style skills workflow.",
   "license": "MIT",
   "author": "Mohammed Aljer",
   "repository": {
@@ -15,27 +18,36 @@
   },
   "keywords": [
     "astro",
+    "astro7",
+    "astro-theme",
     "portfolio",
-    "template",
-    "theme",
-    "tailwindcss",
+    "portfolio-template",
+    "tailwindcss4",
+    "vite8",
+    "content-collections",
     "i18n",
     "dark-mode",
+    "n8n",
+    "threejs",
     "seo"
   ],
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "check": "astro check",
     "preview": "astro preview",
     "astro": "astro"
   },
   "dependencies": {
-    "@tailwindcss/vite": "^4.1.18",
-    "astro": "^5.16.15",
-    "tailwindcss": "^4.1.18",
+    "@tailwindcss/vite": "4.3.5",
+    "astro": "^7.5.3",
+    "tailwindcss": "4.3.5",
     "three": "^0.182.0"
   },
   "devDependencies": {
-    "@tailwindcss/typography": "^0.5.19"
+    "@astrojs/check": "^0.9.12",
+    "@tailwindcss/typography": "0.5.20",
+    "@types/three": "^0.188.0",
+    "typescript": "^6.0.3"
   }
 }

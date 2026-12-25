@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Research Tool logo</title>
+  <desc id="desc">An open book and linked research points with the letters RT.</desc>
+  <rect width="512" height="512" rx="88" fill="#f8fafc"/>
+  <circle cx="256" cy="256" r="174" fill="#dbeafe"/>
+  <path d="M138 178c50 0 88 16 118 48v132c-30-32-68-48-118-48V178Zm236 0c-50 0-88 16-118 48v132c30-32 68-48 118-48V178Z" fill="#ffffff" stroke="#2563eb" stroke-width="18" stroke-linejoin="round"/>
+  <circle cx="162" cy="148" r="22" fill="#16a34a"/>
+  <path d="M181 158 236 210M331 158l-55 52" stroke="#16a34a" stroke-width="14" stroke-linecap="round"/>
+  <text x="256" y="302" fill="#0f172a" font-family="monospace" font-size="74" font-weight="700" text-anchor="middle">RT</text>
+</svg>

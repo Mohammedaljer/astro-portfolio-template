@@ -1,17 +1,18 @@
 ---
 // SPDX-License-Identifier: MIT
+import type { ImageMetadata } from "astro";
 import { Image } from "astro:assets";
 import { skills } from "../data/cv.js";
 
 const { locale = "en" } = Astro.props;
-const t = (en, de) => (locale === "de" ? de : en);
+const t = (en: string, de: string) => (locale === "de" ? de : en);
 
-const skillIcons = import.meta.glob("../assets/skills/**/*.{png,jpg,jpeg,webp,avif,svg}", {
+const skillIcons = import.meta.glob<ImageMetadata>("../assets/skills/**/*.{png,jpg,jpeg,webp,avif,svg}", {
   eager: true,
   import: "default",
 });
 
-const getSkillIcon = (skillName) => {
+const getSkillIcon = (skillName: string): ImageMetadata | null => {
   if (!skillName) return null;
   const slug = skillName.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
   const path = Object.keys(skillIcons).find((k) => k.split("/").pop()?.split(".")[0] === slug);
@@ -36,7 +37,7 @@ const skillGroups = [
 
 const COLS = 7;
 
-const rgba = (hex, a) => {
+const rgba = (hex: string, a: number) => {
   const h = String(hex).replace("#", "");
   const full = h.length === 3 ? h.split("").map((c) => c + c).join("") : h;
   const n = parseInt(full, 16);
@@ -78,14 +79,14 @@ for (const group of skillGroups) {
     i++;
   }
 }
-const highlightJson = (obj) => {
-  const esc = (s) =>
+const highlightJson = (obj: unknown) => {
+  const esc = (s: unknown) =>
     String(s)
       .replaceAll("&", "&amp;")
       .replaceAll("<", "&lt;")
       .replaceAll(">", "&gt;");
 
-  const json = JSON.stringify(obj, null, 2);
+  const json = JSON.stringify(obj, null, 2) ?? "null";
 
   return esc(json)
     .replace(/"([^"]+)"(?=\s*:)/g, '<span class="json-key">"$1"</span>')
@@ -168,7 +169,7 @@ const popupJsonHtml = highlightJson({
                 </svg>
               ) : icon ? (
                 <div class="w-[42px] h-[42px] flex items-center justify-center overflow-hidden">
-                  <Image src={icon} alt={node.skill} width={42} height={42} class="w-full h-full object-contain" />
+                  <Image src={icon} alt={node.skill} width={42} height={42} format={icon.format === "svg" ? "svg" : "webp"} class="w-full h-full object-contain" />
                 </div>
               ) : (
                 <div class="wf-text-only">{node.skill}</div>
@@ -261,7 +262,7 @@ const popupJsonHtml = highlightJson({
                 <div class="flex items-center gap-2 rounded-xl px-3 py-2 text-sm" style="background: rgba(255,255,255,.08); border: 1px solid var(--glass-border);">
                   {icon ? (
                     <div class="w-6 h-6 shrink-0 flex items-center justify-center overflow-hidden">
-                      <Image src={icon} alt={skill} width={24} height={24} class="w-full h-full object-contain" />
+                      <Image src={icon} alt={skill} width={24} height={24} format={icon.format === "svg" ? "svg" : "webp"} class="w-full h-full object-contain" />
                     </div>
                   ) : null}
                   <span class="font-semibold text-zinc-800 dark:text-zinc-200 text-[13px] leading-tight">{skill}</span>

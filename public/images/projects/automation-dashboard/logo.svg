@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Automation Dashboard logo</title>
+  <desc id="desc">A connected automation grid with the letters AD.</desc>
+  <rect width="512" height="512" rx="88" fill="#111827"/>
+  <path d="M128 166h96M288 166h96M128 346h96M288 346h96" stroke="#334155" stroke-width="24" stroke-linecap="round"/>
+  <path d="M176 166v180M336 166v180M176 256h160" stroke="#22d3ee" stroke-width="18" stroke-linecap="round"/>
+  <circle cx="176" cy="166" r="34" fill="#f97316"/>
+  <circle cx="336" cy="346" r="34" fill="#22c55e"/>
+  <circle cx="176" cy="346" r="26" fill="#f8fafc"/>
+  <circle cx="336" cy="166" r="26" fill="#f8fafc"/>
+  <text x="256" y="282" fill="#f8fafc" font-family="monospace" font-size="82" font-weight="700" text-anchor="middle">AD</text>
+</svg>

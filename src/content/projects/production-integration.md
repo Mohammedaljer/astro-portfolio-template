@@ -10,15 +10,15 @@ ready: true
 featured: false
 tags: ["Node.js", "RabbitMQ", "PostgreSQL", "Docker", "Enterprise"]
 category: "integration"
-image: "/images/projects/production-integration/logo.png"
+image: "/images/projects/production-integration/logo.svg"
 # coverImage: "/images/projects/production-integration/cover.png"
 # gallery:
 #   - "/images/projects/production-integration/screenshot-1.png"
 links:
   - label: "GitHub"
-    url: "https://github.com/username/production-integration"
+    url: "https://github.com/"
   - label: "Documentation"
-    url: "https://docs.example.com"
+    url: "https://example.com"
 ---
 
 <div class="lang-en">

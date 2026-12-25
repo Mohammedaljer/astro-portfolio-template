@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Production Integration logo</title>
+  <desc id="desc">Three connected production systems with the letters PI.</desc>
+  <rect width="512" height="512" rx="88" fill="#172554"/>
+  <path d="M154 160h204M154 352h204M154 160v192M358 160v192" stroke="#60a5fa" stroke-width="20" stroke-linecap="round"/>
+  <path d="M154 256h204" stroke="#f8fafc" stroke-width="14" stroke-dasharray="16 18"/>
+  <rect x="108" y="114" width="92" height="92" rx="24" fill="#f97316"/>
+  <rect x="312" y="306" width="92" height="92" rx="24" fill="#22c55e"/>
+  <rect x="108" y="306" width="92" height="92" rx="24" fill="#f8fafc"/>
+  <rect x="312" y="114" width="92" height="92" rx="24" fill="#f8fafc"/>
+  <text x="256" y="284" fill="#f8fafc" font-family="monospace" font-size="76" font-weight="700" text-anchor="middle">PI</text>
+</svg>

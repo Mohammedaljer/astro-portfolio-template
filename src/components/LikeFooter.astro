@@ -26,10 +26,16 @@ const {
     if (!btn || !countEl || !heartEl || !thanksEl) return;
 
     const refresh = async () => {
-      const r = await fetch("/api/likes", { cache: "no-store" });
-      const data = await r.json();
-      countEl.textContent = String(data.likes ?? 0);
-      if (localStorage.getItem(likedKey)) heartEl.textContent = "♥";
+      try {
+        const response = await fetch("/api/likes", { cache: "no-store" });
+        if (!response.ok || !response.headers.get("content-type")?.includes("application/json")) return;
+
+        const data = await response.json();
+        countEl.textContent = String(data.likes ?? 0);
+        if (localStorage.getItem(likedKey)) heartEl.textContent = "♥";
+      } catch {
+        return;
+      }
     };
 
     if (!btn.dataset.bound) {
@@ -38,25 +44,30 @@ const {
 
         btn.classList.add("pop");
 
-        const r = await fetch("/api/like", { method: "POST" });
-        const data = await r.json();
+        try {
+          const response = await fetch("/api/like", { method: "POST" });
+          if (!response.ok || !response.headers.get("content-type")?.includes("application/json")) return;
 
-        countEl.textContent = String(data.likes ?? countEl.textContent);
-        localStorage.setItem(likedKey, "1");
-        heartEl.textContent = "♥";
-        thanksEl.hidden = false;
-        thanksEl.classList.add("show");
+          const data = await response.json();
+          countEl.textContent = String(data.likes ?? countEl.textContent);
+          localStorage.setItem(likedKey, "1");
+          heartEl.textContent = "♥";
+          thanksEl.hidden = false;
+          thanksEl.classList.add("show");
 
-        setTimeout(() => btn.classList.remove("pop"), 350);
-        setTimeout(() => {
-          thanksEl.classList.remove("show");
-          thanksEl.hidden = true;
-        }, 1600);
+          setTimeout(() => {
+            thanksEl.classList.remove("show");
+            thanksEl.hidden = true;
+          }, 1600);
+        } catch {
+          return;
+        } finally {
+          setTimeout(() => btn.classList.remove("pop"), 350);
+        }
       });
 
       btn.dataset.bound = "1";
     }
-
 
     refresh();
   }
